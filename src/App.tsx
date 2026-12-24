@@ -256,10 +256,10 @@ export default function App() {
                   <p className="mt-2 truncate text-[11.5px]" title={d.name}>
                     {d.name}
                   </p>
-                  <p className="text-[10px] text-[var(--muted)]">
-                    <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
-                      {d.kind === 'pdf' ? `${fmtInt(lang, d.pages)} ${t('pages')}` : t('page')} · {P.formatSize(d.size)}
-                    </span>
+                  <p className="flex items-center gap-1 text-[10px] text-[var(--muted)]">
+                    <span>{d.kind === 'pdf' ? `${fmtInt(lang, d.pages)} ${t('pages')}` : t('page')}</span>
+                    <span aria-hidden="true">·</span>
+                    <span dir="ltr">{P.formatSize(d.size)}</span>
                   </p>
                   <div className="mt-1 flex items-center justify-between">
                     <button onClick={() => removeDoc(d.id)} className="tap text-[10px] text-[var(--muted)] hover:text-[var(--accent)]">
@@ -287,7 +287,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-[var(--line)] pb-3">
+            <div className="mt-9 flex flex-nowrap items-center gap-x-6 overflow-x-auto border-b border-[var(--line)] pb-3">
               {TOOLS.map((item) => {
                 const on = tool === item.id
                 const enabled = toolEnabled(item.needs)
@@ -511,11 +511,14 @@ export default function App() {
                           <p className="truncate text-[12.5px]" title={r.name}>
                             {r.name}
                           </p>
-                          <p className="mt-0.5 text-[10.5px] text-[var(--muted)]">
-                            <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
-                              {P.formatSize(r.size)}
-                              {delta !== null && ` · ${Math.abs(delta)}% ${delta >= 0 ? t('smaller') : t('bigger')}`}
-                            </span>
+                          <p className="mt-0.5 flex items-center gap-1 text-[10.5px] text-[var(--muted)]">
+                            <span dir="ltr">{P.formatSize(r.size)}</span>
+                            {delta !== null && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span>{`${Math.abs(delta)}% ${delta >= 0 ? t('smaller') : t('bigger')}`}</span>
+                              </>
+                            )}
                           </p>
                           <a
                             href={r.url}
